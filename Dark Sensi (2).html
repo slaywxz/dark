@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dark Sensi</title>
+<meta name="claude:search" content="Gerador de sensibilidade para Free Fire em modo escuro e vermelho. A pessoa informa o celular, gera valores para as miras, botão de tiro e DPI, escolhe o tema e conversa com um bot sobre o jogo.">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;--bg:#140d0f;--card:#231619;--ink:#f6eced;--mute:#b9a2a5;--red:#ff0a3c;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:460px;margin:auto;padding:18px 16px}
+h1{margin:0 0 12px;font-size:1.7rem;border-left:8px solid var(--red);padding-left:10px}
+h2{font-size:1.05rem;margin:18px 0 8px}
+p{color:var(--mute)}
+.row{display:flex;gap:18px}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0}
+button,input[type=text],input[type=number],select{font:inherit;color:var(--ink);background:var(--card);border:1px solid #4a2d32;border-radius:6px;padding:10px;width:100%;min-width:0}
+button{cursor:pointer;font-weight:600;border-radius:999px;padding:12px}
+button[aria-pressed=true],.go{background:var(--red);border-color:var(--red);color:#fff}
+:focus-visible{outline:3px solid #ff8d93}
+.s{margin:10px 0}
+.s label{display:flex;justify-content:space-between}
+progress{width:100%;height:8px;accent-color:var(--red)}
+.fav{background:var(--card);border-radius:6px;padding:10px;margin:8px 0}
+.go,button[aria-pressed=true]{box-shadow:0 0 14px var(--red)}
+h1{text-shadow:0 0 10px var(--red)}
+.msg{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);padding:10px 12px;border-radius:12px;margin:10px 0}
+.eu{border:1px solid var(--red);margin-left:40px}
+#envia{width:auto;padding-inline:20px}
+#ia:not([hidden]){position:fixed;inset:0;z-index:5;background:var(--bg);display:flex;flex-direction:column;max-width:460px;margin:auto;padding:env(safe-area-inset-top,0px) 14px env(safe-area-inset-bottom,0px)}
+.topo{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #4a2d32}
+.topo button{width:auto;padding:6px 14px}
+#chat{flex:1;overflow-y:auto;padding:8px 0}
+#ia .msg{background:none;padding:4px 0;margin:14px 0}
+#ia .eu{background:var(--card);border:0;border-radius:20px;padding:10px 16px;margin-left:auto;width:fit-content;max-width:85%}
+#ia .row{gap:8px;padding:10px 0}
+#ia #perg{border-radius:999px;padding:12px 18px}
+#ia .msg.ola{font-size:1.1rem}
+.pensando::before{content:'';display:inline-block;width:14px;height:14px;border-radius:50%;border:3px solid var(--red);border-top-color:transparent;animation:gira .8s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.surge{animation:surge .4s ease-out}
+@keyframes surge{from{opacity:0}}
+#ia .eu{animation:sobe .25s ease-out}
+@keyframes sobe{from{opacity:0;transform:translateY(10px)}}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 18px;background:var(--card);border-radius:18px;padding:8px}
+nav button{background:none;border:0;font-size:.8rem;padding:10px 2px}
+main{padding-bottom:24px!important}
+h1{position:sticky;top:env(safe-area-inset-top,0px);z-index:2;background:var(--red);color:#fff;text-align:center;border:0!important;border-radius:0 0 18px 18px;padding:14px!important;margin:-18px -16px 16px!important}
+#lista{background:var(--card);border-radius:18px;padding:6px 16px;box-shadow:0 4px 14px #0006}
+#nome{text-align:center}
+#ia .row{align-items:center;background:var(--card);border:1px solid #4a2d32;border-radius:28px;padding:6px;margin:8px 0}
+#ia #perg{background:none;border:0;flex:1;padding:8px 12px}
+#ia #mic,#ia #envia{width:42px;height:42px;flex-shrink:0;padding:0;border-radius:50%;display:grid;place-items:center}
+#ia #mic[hidden]{display:none}
+#gear{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:42px;height:42px;padding:0;background:#0004;border:0;color:inherit;font-size:1.4rem}
+h1,.go,button[aria-pressed=true]{color:var(--on,#fff)!important}
+.col{display:grid;gap:12px}
+#cores{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+#foto{width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid var(--red)}
+#foto[hidden]{display:none}
+#gear{display:grid;place-items:center}
+:root.claro{color-scheme:light;--bg:#f5f5f7;--card:#fff;--ink:#17171c;--mute:#55555f}
+.claro button,.claro input,.claro select,.claro .row,.claro .topo{border-color:#d3d3da}
+.claro #lista{box-shadow:0 4px 14px #0002}
+body{background-image:linear-gradient(#8881 1px,transparent 1px),linear-gradient(90deg,#8881 1px,transparent 1px);background-size:28px 28px}
+h1{background:linear-gradient(135deg,var(--red),#12070b 85%)!important;color:#fff!important;text-transform:uppercase;letter-spacing:.12em;font-size:1.35rem;box-shadow:0 0 22px var(--red)}
+nav{grid-template-columns:repeat(3,1fr)!important;border:1px solid var(--red)}
+#lista,.cartao{background:var(--card);border:1px solid var(--red);border-radius:14px;padding:12px 16px;box-shadow:0 0 18px -6px var(--red)!important}
+.s label{text-transform:uppercase;font-size:.8rem;letter-spacing:.08em;align-items:center}
+.s output{font:800 1.3rem ui-monospace,monospace;color:var(--red)}
+progress{appearance:none;border:0;border-radius:4px;overflow:hidden;background:#8883}
+progress::-webkit-progress-bar{background:#8883}
+progress::-webkit-progress-value{background:var(--red)}
+progress::-moz-progress-bar{background:var(--red)}
+#extra{font-weight:800;font-style:italic;font-size:1.1rem;color:var(--ink);text-align:center;border:1px dashed var(--red);border-radius:10px;padding:10px}
+.cartao{overflow:hidden}
+.capa{height:80px;margin:-12px -16px 0;background:var(--red)}
+.av{position:relative;width:104px;height:104px;margin-top:-50px}
+#semfoto,#foto{width:104px;height:104px;border-radius:50%;border:5px solid var(--card);background:#777;color:#ddd}
+.av label{position:absolute;right:0;bottom:4px;width:34px;height:34px;border-radius:50%;background:#fff;color:#222;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 6px #0008}
+button:disabled{opacity:.55;cursor:default}
+</style>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&display=swap');
+.s output,h1,nav button{font-family:Orbitron,system-ui,sans-serif!important}
+nav{background:var(--card)!important;border:0!important;padding:6px!important;gap:6px!important;border-radius:20px!important;box-shadow:0 6px 18px #0005}
+#extra{border:0!important;font-style:italic}
+nav button{display:flex;flex-direction:column;align-items:center;gap:6px;border:0!important;border-radius:14px!important;background:transparent!important;color:var(--mute)!important;font-size:.65rem!important;padding:10px 2px!important;box-shadow:none!important}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-pressed=true]{background:var(--bg)!important;color:var(--ink)!important;box-shadow:inset 0 -3px 0 var(--red)!important}
+nav button[aria-pressed=true] svg{stroke:var(--red)}
+h1 small{display:block;font:600 .6rem system-ui,sans-serif;letter-spacing:.15em;text-transform:none}
+#menu{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:42px;height:42px;padding:0;background:#0004;border:0;color:inherit;font-size:1.4rem}
+#noti{position:fixed;z-index:9;top:calc(env(safe-area-inset-top,0px) + 10px);left:14px;right:14px;max-width:420px;margin:auto;background:var(--card);border-left:5px solid var(--red);border-radius:14px;padding:12px 16px;box-shadow:0 8px 24px #0009;animation:desce .3s ease-out}
+#noti[hidden]{display:none}
+@keyframes desce{from{opacity:0;transform:translateY(-20px)}}
+#noti{transition:opacity .4s}
+#noti.some{opacity:0}
+body{background-image:none!important}
+h1{box-shadow:none!important;text-shadow:none!important;letter-spacing:.06em}
+.go,button[aria-pressed=true],#lista,.cartao{box-shadow:none!important}
+#lista,.cartao{border-color:#8884!important}
+#prov label{display:block;margin:12px 0}
+#prov input{width:100%}
+.preco{display:flex;justify-content:space-between;gap:12px}
+.preco b{white-space:nowrap}
+#pro{text-align:center}
+.coroa{font-size:4rem;line-height:1.2}
+#pro table{width:100%;border-collapse:collapse;margin:16px 0 28px}
+#pro th,#pro td{padding:14px 4px;border-bottom:1px solid #8883}
+#pro th[scope=row]{text-align:left}
+.sim{color:var(--red);font-size:1.4rem;font-weight:800}
+.heroi{background:radial-gradient(circle at 50% 30%,#ffc53d40,transparent 60%),linear-gradient(160deg,#2a1c08,#0d0a0c);border:1px solid #ffc53d;border-radius:22px;padding:24px 12px 16px;color:#fff}
+.heroi svg{width:130px;filter:drop-shadow(0 6px 14px #ffb30088);animation:flutua 3s ease-in-out infinite}
+@keyframes flutua{50%{transform:translateY(-7px)}}
+.heroi h2{font:800 1.5rem Orbitron,system-ui,sans-serif;margin:10px 0 0;letter-spacing:.05em}
+.heroi em{color:#ffc53d}
+.heroi p{color:#e8d9b8;margin:4px 0}
+#pro table{background:var(--card);border-radius:18px;overflow:hidden}
+#pro th,#pro td{padding:16px 10px!important}
+#pro tr>:nth-child(2){background:#ffc53d1f}
+#pro tr>th:nth-child(2),#pro tr>:nth-child(2).sim{color:#d99a00}
+#pro .go{background:linear-gradient(90deg,#ffd666,#f0a000)!important;border:0;color:#1a1200!important;opacity:1;padding:16px;text-transform:uppercase;letter-spacing:.08em}
+#pro .heroi{border-color:var(--red);background:radial-gradient(circle at 50% 30%,var(--red),transparent 65%),#0d0a0c}
+#pro .heroi p{color:#fff}
+#pro .heroi em{color:#fff;text-shadow:0 0 12px var(--red)}
+#pro .heroi stop{stop-color:#ffc53d!important}
+#pro .heroi stop:first-child{stop-color:#fff3b0!important}
+#pro .heroi stop:last-child{stop-color:#c97a00!important}
+#pro .heroi svg{filter:drop-shadow(0 6px 14px #ffb30088)}
+#pro tr>:nth-child(2){background:#8882}
+#pro tr>th:nth-child(2),#pro tr>:nth-child(2).sim{color:var(--red)}
+#pro .go{background:var(--red)!important;color:var(--on,#fff)!important}
+#avanc{margin-left:auto}
+#avanc[hidden]{display:none}
+.bann{width:100%;height:100%;object-fit:cover;display:block}
+.bann[hidden],.vf[hidden]{display:none}
+label.capa{display:block;position:relative;cursor:pointer}
+label.capa span{position:absolute;right:8px;top:8px;background:#000a;color:#fff;border-radius:99px;padding:2px 10px;font-size:.8rem}
+.mini{text-align:center}
+.mini .bann{height:90px;border-radius:10px}
+.vf{width:84px;height:84px;border-radius:50%;object-fit:cover;border:4px solid var(--card);margin:-36px auto 0;display:block;position:relative}
+.mini strong{display:block;font-size:1.2rem}
+.mini button{margin-top:10px}
+#noti{display:flex;gap:12px;align-items:center;border:0!important;border-radius:26px!important;touch-action:none;cursor:grab;transition:opacity .3s,transform .2s!important}
+.ic{width:40px;height:40px;border-radius:14px;background:var(--red);display:grid;place-items:center;flex-shrink:0}
+#noti small{color:var(--mute)}
+.mail{margin:16px 0;padding:14px;border:1px solid #8884;border-radius:18px;display:grid;gap:10px}
+.mail h2{margin:0}
+.mail .row{gap:8px}
+.mail .row button{width:auto;white-space:nowrap}
+.mail input{width:100%;border-radius:12px}
+.qr{width:200px;height:200px;margin:auto;display:grid;place-items:center;border:2px dashed #888;border-radius:16px}
+[hidden]{display:none!important}
+#ajustes button{border-radius:999px;transition:background .25s,box-shadow .25s,transform .15s}
+#ajustes button:active{transform:scale(.95)}
+#ajustes button[aria-pressed=true]{background:var(--red)!important;color:var(--on,#fff)!important;border-color:var(--red);box-shadow:0 0 14px var(--red)!important}
+#restam{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center}
+#restam div{background:var(--card);border:1px solid var(--red);border-radius:18px;padding:12px}
+#restam b{display:block;font:800 1.8rem Orbitron,system-ui,sans-serif;color:var(--red)}
+#restam span{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+#restam small{grid-column:1/-1;color:var(--mute)}
+.beta{margin-top:auto;text-align:center;color:var(--mute);letter-spacing:.15em;text-transform:uppercase}
+.rede{display:block;text-align:center;font-weight:700;color:var(--ink);text-decoration:none;background:var(--card);border:1px solid var(--red);border-radius:999px;padding:12px}
+.meio{text-align:center}
+.rede span{font-size:.8rem}
+#porta{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-items:center;padding:20px;overflow-y:auto}
+.caixa{width:100%;max-width:360px;display:grid;gap:12px;text-align:center;background:var(--card);border:1px solid var(--red);border-radius:22px;padding:24px}
+.caixa input{width:100%;border-radius:12px}
+.caixa h2,.caixa p{margin:0}
+#mn{transition:opacity .3s}
+#mn.sai{opacity:0}
+#mn.sai aside{animation:foge .3s ease-in forwards}
+@keyframes foge{to{transform:translateX(-100%)}}
+.caixa{max-width:400px!important;gap:16px!important;padding:30px 22px!important}
+#porta .caixa input{font-size:1.15rem;padding:18px 16px;min-height:60px;border:2px solid #8886!important;border-radius:16px;outline:none}
+#porta .caixa input.ok{border-color:#00c46a!important}
+#porta .caixa input.ruim{border-color:#ff1f3d!important}
+#porta .caixa button{padding:16px}
+#porta{background:#0d080b!important;place-items:end center!important;padding-bottom:6vh!important}
+.fundo{position:fixed;left:0;right:0;top:5vh;text-align:center;font:800 min(25vw,130px)/1 Orbitron,system-ui,sans-serif;pointer-events:none}
+.fundo b{display:block;color:#fff}
+.fundo b+b{color:#ff0a3c;font-size:.88em;text-shadow:0 0 24px #ff0a3c88}
+#porta .caixa{background:#1b1115d9!important;color:#f6eced}
+#porta .caixa input,#porta .caixa button:not(.go){background:#2a1b20;color:#f6eced}
+#porta .caixa small{color:#c3abaf}
+.caixa{position:relative}
+#porta{background:#fff!important;place-items:center!important;padding:20px!important}
+.fundo{display:none}
+#porta .caixa{background:#fff!important;color:#17171c!important;border:2px solid #ff0a3c!important}
+#porta .caixa input{background:#f1f1f4!important;color:#17171c!important;border:2px solid transparent!important}
+#porta .caixa button:not(.go){background:#f1f1f4!important;color:#17171c!important;border:0!important}
+#porta .caixa .go{border:0!important;box-shadow:none!important}
+#porta .caixa input.ok{border-color:#00c46a!important}
+#porta .caixa input.ruim{border-color:#ff1f3d!important}
+#porta .caixa small{color:#66666f!important}
+#porta{background:#fff!important}
+#porta .caixa{border:1px solid #d5d7de!important;box-shadow:0 18px 40px #0000002e;overflow:hidden;padding-top:0!important}
+.faixa{margin:0 -22px 4px;padding:22px 10px;background:#141015;color:#fff;font:800 1.6rem Orbitron,system-ui,sans-serif;text-transform:uppercase;border-bottom:4px solid #ff0a3c}
+#porta .caixa .faixa small{display:block;color:#c9bfc3!important;font:500 .7rem system-ui,sans-serif;letter-spacing:.2em}
+#porta .caixa input{border-color:#d5d7de!important}
+#porta .caixa input:focus{background:#fff!important}
+#porta .caixa input.ok{border-color:#00c46a!important}
+#porta .caixa input.ruim{border-color:#ff1f3d!important}
+.avbot{width:42px;height:42px;border-radius:50%;border:2px solid #ff0a3c;flex-shrink:0}
+#festa{position:fixed;inset:0;z-index:30;background:#fff;color:#141015;display:grid;place-content:center;justify-items:center;gap:16px;text-align:center;padding:20px;font-size:1.3rem;animation:surge .3s;transition:opacity .5s}
+#festa.some{opacity:0}
+#festa svg{width:110px;fill:none;stroke:#00c46a;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+#festa circle,#festa path{stroke-dasharray:150;stroke-dashoffset:150;animation:traca .7s ease-out forwards}
+#festa path{animation-delay:.45s}
+@keyframes traca{to{stroke-dashoffset:0}}
+#mn{position:fixed;inset:0;z-index:10;background:#0009}
+#mn[hidden]{display:none}
+#mn aside{width:min(280px,80%);height:100%;background:var(--card);padding:calc(env(safe-area-inset-top,0px) + 20px) 16px 20px;display:flex;flex-direction:column;gap:12px;animation:entra .25s ease-out}
+#mn aside button{border-radius:10px;text-align:left}
+@keyframes entra{from{transform:translateX(-100%)}}
+</style>
+</head>
+<body>
+<div id="porta"><div class="fundo" aria-hidden="true"><b>DARK</b><b>SENSI</b></div><div class="caixa"><div class="faixa">Dark Sensi<small>versão beta</small></div><h2 id="ptit">Criar conta</h2>
+<input type="text" id="unome" maxlength="20" placeholder="Nome de usuário" autocomplete="username" autocapitalize="none">
+<input type="password" id="usenha" maxlength="40" placeholder="Senha (mínimo 8)" autocomplete="new-password">
+<button class="go" id="pok">Criar conta</button><button id="ptroca">Entrar com uma conta</button>
+<p id="perro" role="alert"></p><small>A conta fica só neste aparelho. Não use a senha do seu e-mail ou do jogo.</small></div></div>
+<main>
+<h1><button id="menu" aria-label="Menu">☰</button>Dark Sensi<small>by slay · versão beta</small><button id="gear" aria-label="Configurações"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button></h1>
+<nav id="nav"><button data-t="ger"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg>Gerador</button><button data-t="cel"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>Seu celular</button><button data-t="ia"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10.5h.01M12 10.5h.01M15 10.5h.01"/></svg>Modo IA</button></nav>
+
+<section id="ger">
+<h2 id="nome"></h2>
+<div id="lista"></div>
+<p id="extra"></p><button id="avs">⭐ Sensibilidade avançada</button><div id="ajustes" class="row" style="margin-top:12px" hidden><button id="menos">Passa da cabeça</button><button id="mais">Não chega na cabeça</button></div><p id="restam"></p>
+
+<div class="row" style="margin-top:12px"><button class="go" id="gerar">Gerar</button></div>
+</section>
+
+<section id="cel">
+<h2>Marca</h2>
+<select id="marca"></select>
+<h2>Modelo</h2>
+<select id="modelo"></select>
+<h2>Estilo de jogo</h2>
+<select id="estilo"><option value="10">Rushador</option><option value="0">Fuzileiro</option><option value="-6">Gás</option><option value="-4">Cura</option><option value="4">Suporte</option></select>
+<h2>DPI atual (largura mínima)</h2>
+<input type="number" id="dpi" readonly>
+<p>Valor das suas capturas.</p>
+<button class="go" id="usar">Usar este celular</button>
+</section>
+
+
+<section id="ia"><div class="topo"><button id="volta" aria-label="Voltar">←</button><svg class="avbot" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#141015"/><path d="M32 8C17 8 11 20 11 34c0 12 6 18 10 22h22c4-4 10-10 10-22C53 20 47 8 32 8z" fill="#2b2230"/><path d="M32 17c-10 0-15 8-15 17 0 10 7 17 15 17s15-7 15-17c0-9-5-17-15-17z" fill="#09070a"/><path d="M20 31l10 3-2 4-7-2zM44 31l-10 3 2 4 7-2z" fill="#ff1f4b"/><path d="M22 44l10 4 10-4-4 9H26z" fill="#8b2cf5"/></svg><strong>Dark Sensi Bot</strong><button id="avanc" aria-pressed="false" hidden>⚡ Avançado</button></div>
+<div id="chat" aria-live="polite"><div class="msg ola">Olá, como você está? Eu sou o Dark Sensi Bot. Gostaria de uma sensi? Me escreva a marca e o modelo do seu celular e como você joga. Também posso ajudar com DPI, botão e VPN.</div></div>
+<div class="row"><input type="text" id="perg" placeholder="Mensagem para Dark Sensi"><button id="mic" aria-label="Ditar mensagem" aria-pressed="false" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="go" id="envia" aria-label="Enviar">↑</button></div>
+</section>
+<section id="eng"><h2>Configurações</h2>
+<div class="col"></div><div class="cartao mini" style="margin-top:12px"><img class="bann" id="vban" alt=""><img class="vf" id="vfoto" alt=""><strong id="vnome"></strong><button id="bper">Configurações da conta</button></div>
+<h2 class="meio">Siga-me nessas redes</h2><div class="col"><a class="rede" href="https://www.instagram.com/slaywxz" target="_blank" rel="noopener"><span>📸</span> Instagram: @slaywxz</a><a class="rede" href="https://www.tiktok.com/@slaywxz" target="_blank" rel="noopener"><span>🎵</span> TikTok: @slaywxz</a></div>
+<h2>Tema</h2><div class="row"><button id="tesc">Tema escuro</button><button id="tcla">Tema claro</button></div><h2>Cor do app</h2><div id="cores"></div></section>
+<section id="per"><h2>Configurações da conta</h2>
+<div class="cartao"><label class="capa" for="arqb"><img class="bann" id="foban" alt=""><span>✎ Banner</span></label><input type="file" id="arqb" accept="image/*" hidden>
+<div class="av"><img id="foto" alt="Foto de perfil" hidden><svg id="semfoto" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0z"/></svg>
+<label for="arq" aria-label="Alterar foto"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l4-1L19 8l-3-3L5 16z"/></svg></label><input type="file" id="arq" accept="image/*" hidden></div>
+<h2>Nome</h2><input type="text" id="apelido" maxlength="20" autocapitalize="none">
+<button class="go" id="salvap" style="margin-top:12px">Salvar perfil</button></div>
+<h2>Mudar senha</h2><div class="col"><input type="password" id="satual" maxlength="40" placeholder="Senha atual" autocomplete="current-password"><input type="password" id="snova" maxlength="40" placeholder="Nova senha (mínimo 8)" autocomplete="new-password"><button id="mudasenha">Mudar senha</button><button id="sair">Sair da conta</button></div></section>
+<div id="mn" hidden><aside><strong>Dark Sensi</strong><button id="bpre">💎 Preços</button><button id="bpro"><svg width="22" height="18" viewBox="0 0 120 96" fill="#ffc53d" aria-hidden="true" style="vertical-align:-2px;margin-right:8px"><path d="M10 24l28 22L60 8l22 38 28-22-11 52H21z"/><rect x="21" y="82" width="78" height="10" rx="4"/></svg>Premium</button><small class="beta">Versão beta</small></aside></div>
+<section id="prov"><h2>Diamantes</h2><div class="fav preco"><span>💎 65</span><b>R$ 3,00</b></div><div class="fav preco"><span>💎 100</span><b>R$ 4,49</b></div><div class="fav preco"><span>💎 310</span><b>R$ 13,99</b></div><div class="fav preco"><span>💎 520</span><b>R$ 20,99</b></div><div class="fav preco"><span>💎 1.060</span><b>R$ 44,99</b></div><div class="fav preco"><span>💎 2.180</span><b>R$ 87,99</b></div><div class="fav preco"><span>💎 5.600</span><b>R$ 209,99</b></div><h2>Assinaturas</h2><div class="fav preco"><span>📅 Semanal econômica (80 💎)</span><b>R$ 1,39</b></div><div class="fav preco"><span>📅 Semanal (340 💎)</span><b>R$ 8,99</b></div><div class="fav preco"><span>📅 Mensal (1.800 💎)</span><b>R$ 44,99</b></div><h2>Passe Booyah</h2><div class="fav preco"><span>🎟️ Passe Booyah</span><b>R$ 11,28</b></div><div class="fav preco"><span>🎟️ Premium Plus</span><b>R$ 30,27</b></div><p>Valores de referência de 2026. Confira na loja antes de comprar.</p></section>
+<div id="noti" role="status" hidden><span class="ic">🎯</span><div><small>Dark Sensi · agora</small><div id="notit"></div></div></div>
+<section id="pro"><div class="heroi"><svg viewBox="0 0 120 96" aria-hidden="true"><defs><linearGradient id="ouro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="#ffc53d"/><stop offset="1" stop-color="#c97a00"/></linearGradient></defs><path fill="url(#ouro)" d="M10 24l28 22L60 8l22 38 28-22-11 52H21z"/><rect fill="url(#ouro)" x="21" y="82" width="78" height="10" rx="4"/><path fill="#fff" opacity=".85" d="M60 46l9 13-9 13-9-13z"/></svg><h2>DARK SENSI <em>PRO</em></h2><p>Seu jogo em outro nível</p></div><table><tr><td></td><th>Premium</th><th>Básico</th></tr><tr><th scope="row">Sensibilidade básica</th><td class="sim">✓</td><td class="sim">✓</td></tr><tr><th scope="row">Sensibilidade avançada</th><td class="sim">✓</td><td aria-label="não incluído">—</td></tr><tr><th scope="row">Modo IA ilimitado</th><td class="sim">✓</td><td>20/dia</td></tr><tr><th scope="row">Gerador ilimitado</th><td class="sim">✓</td><td>25/dia</td></tr><tr><th scope="row">Mais opções de DPI</th><td class="sim">✓</td><td class="sim">✓</td></tr><tr><th scope="row">Modo IA avançado</th><td class="sim">✓</td><td aria-label="não incluído">—</td></tr><tr><th scope="row">Falar com a IA por voz</th><td class="sim">✓</td><td class="sim">✓</td></tr><tr><th scope="row">Todos os estilos de jogo</th><td class="sim">✓</td><td class="sim">✓</td></tr><tr><th scope="row">Todos os temas, com arco-íris</th><td class="sim">✓</td><td class="sim">✓</td></tr><tr><th scope="row">Preços de diamantes</th><td class="sim">✓</td><td class="sim">✓</td></tr></table><button class="go" id="comprar">Comprar Premium por R$ 5,90</button></section>
+<section id="pix"><h2>Pagamento por Pix</h2><div class="cartao" style="text-align:center"><p><strong>Dark Sensi Premium: R$ 5,90</strong></p><div class="qr">QR Code em breve</div><p>Código Pix copia e cola em breve. Não faça nenhum pagamento ainda.</p></div></section>
+<p id="aviso" role="status"></p>
+</main>
+<script>
+const miras=[["Geral",175],["Red Dot",165],["Mira 2x",155],["Mira 4x",145],["Mira de Sniper",90],["Câmera 360",130]];
+const marcas="Samsung,Apple,Motorola,Xiaomi,Redmi,Poco,Realme,Oppo,Vivo,Infinix,Tecno,Honor,Huawei,Asus,LG,Nokia,Positivo,Multilaser,Outra".split(",");
+let e={marca:"Samsung",modelo:"Galaxy A07",dpi:411,estilo:"0",v:null,botao:50,favs:[]};
+try{e=Object.assign(e,JSON.parse(localStorage.getItem('mira'))||{})}catch(x){}
+const $=i=>document.getElementById(i);
+const salva=()=>{try{localStorage.setItem('mira',JSON.stringify(e))}catch(x){}};
+const rnd=n=>Math.round(Math.random()*2*n-n);
+const dpiS=()=>Math.min(900,Math.round(+e.dpi*1.1));
+function gerar(){e.v=miras.map(m=>Math.max(0,Math.min(200,m[1]+ +e.estilo+rnd(8))));e.botao=50+rnd(6)}
+function tela(){
+ $('nome').textContent=e.marca+' '+e.modelo;
+ miras.forEach((m,i)=>{$('r'+i).value=$('o'+i).value=e.v[i]});
+ $('extra').textContent='Botão de tiro: '+e.botao+'%  |  DPI: '+dpiS();
+ salva();
+}
+function aba(t){['ger','cel','ia','eng','per','prov','pro','pix'].forEach(s=>$(s).hidden=s!==t);[...$('nav').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));$('aviso').textContent=''}
+[...$('nav').children].forEach(b=>b.onclick=()=>aba(b.dataset.t));
+$('lista').innerHTML=miras.map((m,i)=>`<div class="s"><label for="r${i}">${m[0]}<output id="o${i}"></output></label><progress id="r${i}" max="200"></progress></div>`).join('');
+marcas.forEach(m=>$('marca').add(new Option(m)));
+const G=(p,s)=>s.split(' ').map(x=>p+x.replace(/_/g,' '));
+const modelos={
+Samsung:[...G('Galaxy ','A03 A04 A04s A05 A05s A06 A07 A10 A11 A12 A13 A14 A15 A16 A17 A20 A21s A22 A23 A24 A25 A26 A30 A31 A32 A33 A34 A35 A36 A50 A51 A52 A53 A54 A55 A56 M12 M13 M14 M15 M23 M34 M35 M54 M55 S20 S20_FE S21 S21_FE S22 S23 S23_FE S24 S24_FE S24_Ultra S25 S25_Ultra')],
+Apple:G('iPhone ','7 8 X XR 11 12 13 13_Pro_Max 14 14_Pro_Max 15 15_Pro_Max 16 16e 16_Pro_Max 17 17_Pro 17_Pro_Max'),
+Motorola:[...G('Moto G','04 05 14 15 22 23 24 32 34 35 42 52 53 54 55 62 72 73 84 85'),...G('Moto E','13 14 15 22 32'),...G('Edge ','30 40 50 60')],
+Xiaomi:G('Xiaomi ','11 11T 12 12T 13 13T 14 14T 15 15T'),
+Redmi:[...G('Redmi ','9 9A 9C 10 10C 12 12C 13 13C 14C 15 15C A1 A2 A3 A5'),...G('Redmi Note ','8 9 10 11 12 13 14')],
+Poco:G('Poco ','C65 C75 M4_Pro M5 M6_Pro X3 X4_Pro X5 X6 X6_Pro X7 X7_Pro F3 F4 F5 F6'),
+Realme:G('Realme ','C11 C25 C35 C51 C53 C55 C61 C63 C67 C75 11 12 13 14'),
+Oppo:G('Oppo ','A17 A38 A58 A60 A78 A98 Reno7 Reno11 Reno12'),
+Vivo:G('Vivo ','Y17s Y19s Y28 Y36 V29 V30 V40'),
+Infinix:[...G('Hot ','30 30i 40 40i 50 50i'),...G('Note ','30 40 50'),...G('Smart ','8 9')],
+Tecno:[...G('Spark ','10 20 30 40 Go'),...G('Camon ','20 30 40'),...G('Pova ','5 6 7')],
+Honor:G('Honor ','X5 X5_Plus X6 X6b X7 X7b X8 X8b X9b X9c 90 200'),
+Huawei:G('Huawei ','P30 P40 Nova_9 Nova_11 Y9a'),
+Asus:G('ROG Phone ','5 6 7 8 9'),
+LG:G('LG ','K22 K41S K52 K61 K62'),
+Nokia:G('Nokia ','C21 C32 G11 G21 G22'),
+Positivo:G('Twist ','4 5 Pro'),
+Multilaser:G('Multilaser ','E F G G_Max H')};
+function preenche(){$('modelo').replaceChildren(...[...(modelos[$('marca').value]||[]),'Outro modelo'].map(m=>new Option(m)))}
+['marca','dpi','estilo'].forEach(k=>$(k).value=e[k]);
+preenche();
+if(e.modelo==='SM-A075M')e.modelo='Galaxy A07';
+$('modelo').value=e.modelo;
+if($('modelo').selectedIndex<0)$('modelo').value='Outro modelo';
+$('marca').onchange=preenche;
+if($('estilo').selectedIndex<0){e.estilo='0';$('estilo').value='0'}
+$('estilo').onchange=()=>{e.estilo=$('estilo').value;if(gasta('g')){gerar();tela()}else salva()};
+$('usar').onclick=()=>{e.marca=$('marca').value;e.modelo=$('modelo').value;if(gasta('g'))gerar();tela();aba('ger')};
+$('gerar').onclick=()=>{if(!gasta('g'))return;gerar();if(ajuste)e.v=e.v.map(v=>Math.max(0,Math.min(200,v+ajuste)));tela();notifica('Nova sensibilidade gerada.')};
+let tnoti=0;
+function some(dx,dy){const n=$('noti');clearTimeout(tnoti);n.style.transform='translate('+dx+'px,'+dy+'px)';n.classList.add('some');tnoti=setTimeout(()=>{n.hidden=true},300)}
+function notifica(t){$('notit').textContent=t;const n=$('noti');clearTimeout(tnoti);n.hidden=false;n.style.transform='';n.classList.remove('some');tnoti=setTimeout(()=>some(0,-30),3000)}
+let ini=null;
+$('noti').onpointerdown=ev=>{ini=[ev.clientX,ev.clientY];clearTimeout(tnoti);$('noti').setPointerCapture(ev.pointerId)};
+$('noti').onpointermove=ev=>{if(ini)$('noti').style.transform='translate('+(ev.clientX-ini[0])+'px,'+Math.min(0,ev.clientY-ini[1])+'px)'};
+$('noti').onpointerup=$('noti').onpointercancel=ev=>{if(!ini)return;const dx=ev.clientX-ini[0],dy=ev.clientY-ini[1];ini=null;
+ if(Math.abs(dx)>80)some(Math.sign(dx)*500,0);else if(dy<-40)some(0,-200);else{$('noti').style.transform='';tnoti=setTimeout(()=>some(0,-30),3000)}}
+
+if(!e.v)gerar();
+tela();aba('ger');
+const premium=false,LIM={g:25,ia:20};
+// saldo acumulativo: entra mais 25 e 20 a cada dia, às 7h
+const periodo=()=>{const d=new Date(Date.now()-7*36e5);return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+let saldo={p:periodo(),g:LIM.g,ia:LIM.ia};
+try{saldo=Object.assign(saldo,JSON.parse(localStorage.getItem('saldo'))||{})}catch(x){}
+const grava=()=>{try{localStorage.setItem('saldo',JSON.stringify(saldo))}catch(x){}};
+function hoje(){const n=periodo()-saldo.p;// mais 25 e 20 só para quem abriu no dia anterior; dias parados não dão saldo
+if(n>0){if(n===1){saldo.g+=LIM.g;saldo.ia+=LIM.ia}saldo.p+=n}grava()}
+function pode(k){hoje();return premium||saldo[k]>0}
+function restam(){hoje();const el=$('restam');if(premium){el.textContent='⭐ Premium: ilimitado';return}el.innerHTML='<div><b>'+saldo.g+'</b><span>🎯 gerações</span></div><div><b>'+saldo.ia+'</b><span>💬 mensagens</span></div><small>⏰ Novo saldo às 7h: +'+LIM.g+' e +'+LIM.ia+'</small>'}
+function gasta(k){if(!pode(k)){notifica(k==='g'?'Suas gerações acabaram. Às 7h entram mais 25.':'Suas mensagens acabaram. Às 7h entram mais 20.');return false}if(!premium)saldo[k]--;grava();restam();return true}
+document.addEventListener('visibilitychange',restam);setInterval(restam,60000);
+const ajusta=n=>{e.v=e.v.map(v=>Math.max(0,Math.min(200,v+n)));tela()};
+$('avs').hidden=!premium;$('ajustes').hidden=false;
+$('avs').onclick=()=>{if(!premium)return;const d=+e.estilo+Math.round((411-e.dpi)/10);e.v=miras.map(m=>Math.max(0,Math.min(200,m[1]+d)));tela();notifica('Sensibilidade avançada aplicada.')};
+var ajuste=0;
+const marca=v=>{ajuste=ajuste===v?0:v;$('menos').setAttribute('aria-pressed',ajuste<0);$('mais').setAttribute('aria-pressed',ajuste>0)};
+$('menos').onclick=()=>marca(-5);
+$('mais').onclick=()=>marca(5);
+restam();
+const hist=[];let avancado=false;
+let ocupado=false,ai=null;
+const carrega=window.claude?window.claude.use('sample'):Promise.resolve(null);
+function fala(t,eu){const d=document.createElement('div');d.className=eu?'msg eu':'msg';d.textContent=t;$('chat').append(d);desce();return d}
+function desce(){$('chat').scrollTop=$('chat').scrollHeight}
+function realca(el){if(el.classList.contains('ola'))return;const t=el.alvo;el.textContent='';t.split('\n').forEach((l,i)=>{if(i)el.append('\n');if(l.includes('DPI')){const m=document.createElement('em');m.textContent=l;m.style.fontWeight='800';el.append(m)}else el.append(l)})}
+function digita(el,t){el.classList.remove('pensando');el.alvo=t;if(el.t)return;el.textContent='';el.classList.add('escrevendo');let i=0;
+ el.t=setInterval(()=>{const a=i;i=Math.min(el.alvo.length,i+6);if(i>a){const p=document.createElement('span');p.className='surge';p.textContent=el.alvo.slice(a,i);el.append(p)}desce();if(i>=el.alvo.length){clearInterval(el.t);el.t=0;el.classList.remove('escrevendo');realca(el)}},20)}
+const ola=document.querySelector('.ola'),saudacao=ola.textContent;let saudou=false;
+document.querySelector('[data-t=ia]').addEventListener('click',()=>{if(!saudou){saudou=true;digita(ola,saudacao)}});
+$('volta').onclick=()=>aba('ger');
+async function enviar(){
+ const q=$('perg').value.trim();if(!q||ocupado)return;
+ if(!pode('ia')){fala('Suas mensagens acabaram. Às 7h entram mais 20.');return}
+ ocupado=true;$('envia').disabled=true;$('perg').value='';fala(q,true);const d=fala('');d.classList.add('pensando');
+ try{
+  ai=ai||await carrega;
+  if(!ai){d.classList.remove('pensando');d.textContent='A IA não está disponível nesta tela.';return}
+  const regras='Você é o Dark Sensi, assistente de um app de Free Fire. Responda em português do Brasil, em texto simples e muito curto. Quando pedirem sensi, responda SÓ com: a linha 🔥 Toma a sua sensi!, depois uma linha para cada: Geral, Red Dot, 2x, 4x, Sniper, Câmera 360, DPI (até uns 15% acima da original; se não souber o aparelho informado, pergunte) e Botão. Sem explicações, sem introdução e sem despedida. Para outras perguntas, no máximo 3 linhas. Não ajude com hack, macro, auxílio de mira, proxy ou arquivo que altere o jogo: avise do risco de banimento. Se perguntarem se garante capa, diga que depende do treino. Não fale de DNS. Celular do jogador: '+e.marca+' '+e.modelo+', DPI '+e.dpi+'. Sensi atual: '+miras.map((m,i)=>m[0]+' '+e.v[i]).join(', ')+', botão '+e.botao+'%.';
+  const extra=avancado?' Modo avançado: acrescente só uma linha curta de ajuste para treino.':'';
+  const msgs=[...hist.slice(-10),{role:'user',content:q}];
+  const env=[{role:'user',content:regras+extra+'\n\nPergunta: '+msgs[0].content},...msgs.slice(1)];
+  const res=await ai(env,{cache:false,onText:x=>digita(d,x.text)});
+  digita(d,res.text);gasta('ia');hist.push({role:'user',content:q},{role:'assistant',content:res.text});
+ }catch(x){d.classList.remove('pensando');clearInterval(d.t);d.t=0;d.classList.remove('escrevendo');d.textContent='Não consegui responder agora. Tente de novo daqui a pouco.';$('perg').value=q}
+ finally{ocupado=false;$('envia').disabled=false}
+}
+$('envia').onclick=enviar;
+(window.claude?window.claude.use('dictation'):Promise.resolve(null)).then(d=>{
+ if(!d)return;const m=$('mic');let ouvindo=false;m.hidden=false;
+ d.onFinal(({text})=>{$('perg').value=($('perg').value+' '+text).trim()});
+ d.onState(({state})=>{ouvindo=state==='listening';m.setAttribute('aria-pressed',ouvindo)});
+ m.onclick=()=>{if(ouvindo)d.stop();else d.start().catch(()=>{fala('Não consegui usar o microfone. Pode escrever.')})};
+ $('volta').addEventListener('click',()=>{if(ouvindo)d.stop()});
+});
+$('perg').onkeydown=ev=>{if(ev.key==='Enter')enviar()};
+const cores={Vermelho:'#ff0a3c',Laranja:'#ff6a00',Amarelo:'#ffd400',Lima:'#9be000',Verde:'#00b85c',Turquesa:'#00bfa5',Ciano:'#00c8f0',Azul:'#0a6cff','Índigo':'#4b45e6',Roxo:'#8b2cf5',Magenta:'#d414c8',Rosa:'#e0218a',Colorido:'#8b2cf5'};
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function usa(c){const st=document.documentElement.style;st.setProperty('--red','rgb('+c+')');st.setProperty('--on',c[0]*.299+c[1]*.587+c[2]*.114>140?'#111':'#fff')}
+let p={cor:'Vermelho',nota:0,nome:'',id:'',foto:''};
+try{p=Object.assign(p,JSON.parse(localStorage.getItem('perfil'))||{})}catch(x){}
+function guarda(){try{localStorage.setItem('perfil',JSON.stringify(p));return true}catch(x){return false}}
+let giro=0;
+function pinta(){const st=document.documentElement.style;usa(rgb(cores[p.cor]));clearInterval(giro);
+ if(p.cor==='Colorido'){const l=Object.keys(cores).filter(n=>n!=='Colorido').map(n=>rgb(cores[n]));let t=0;const muda=()=>{const i=Math.floor(t/8)%l.length,f=(t%8)/8,a=l[i],b=l[(i+1)%l.length];usa(a.map((v,k)=>Math.round(v+(b[k]-v)*f)));t++};muda();giro=setInterval(muda,140)}
+ document.documentElement.classList.toggle('claro',!!p.claro);$('tesc').setAttribute('aria-pressed',!p.claro);$('tcla').setAttribute('aria-pressed',!!p.claro);
+ [...$('cores').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===p.cor))}
+Object.keys(cores).forEach(n=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{p.cor=n;guarda();pinta()};$('cores').append(b)});
+function perfil(){$('apelido').value=p.nome;$('vnome').textContent=p.nome||'Jogador';
+ ['vban','foban'].forEach(i=>{$(i).hidden=!p.banner;if(p.banner)$(i).src=p.banner});$('vfoto').hidden=!p.foto;if(p.foto)$('vfoto').src=p.foto;$('foto').hidden=!p.foto;$('semfoto').style.display=p.foto?'none':'';if(p.foto)$('foto').src=p.foto;
+}
+$('tesc').onclick=()=>{p.claro=false;guarda();pinta()};
+$('tcla').onclick=()=>{p.claro=true;guarda();pinta()};
+$('arqb').onchange=()=>{const f=$('arqb').files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=600;c.height=200;const k=Math.max(600/im.width,200/im.height);c.getContext('2d').drawImage(im,(600-im.width*k)/2,(200-im.height*k)/2,im.width*k,im.height*k);p.banner=c.toDataURL('image/jpeg',.8);if(!guarda())$('aviso').textContent='Imagem grande demais para salvar.';perfil();URL.revokeObjectURL(u)};im.src=u};
+$('comprar').onclick=()=>aba('pix');
+$('gear').onclick=()=>aba('eng');
+$('bper').onclick=()=>aba('per');
+$('salvap').onclick=()=>{
+ const n=$('apelido').value.trim(),k=n.toLowerCase(),atual=sessao(),av=t=>$('aviso').textContent=t;
+ if(n!==p.nome){
+  if(n.length<3||!NOME.test(n))return av('Use 3 ou mais: letras, números, ponto, _ ou @.');
+  if(k!==atual&&Object.hasOwn(contas,k))return av('Esse nome já foi usado.');
+  const c=contas[atual];if(c){delete contas[atual];c.nome=n;contas[k]=c;try{localStorage.setItem('contas',JSON.stringify(contas))}catch(x){return av('Não consegui salvar.')}sessao(k)}
+  p.nome=n}
+ const ok=guarda();perfil();av(ok?'Perfil salvo.':'Não consegui salvar neste aparelho.')};
+$('mudasenha').onclick=async()=>{
+ const av=t=>$('aviso').textContent=t,c=contas[sessao()],nova=$('snova').value;
+ if(!c)return av('Entre na conta de novo.');
+ if(nova.length<8)return av('A nova senha precisa de 8 caracteres ou mais.');
+ try{if(await embaralha($('satual').value,c.sal)!==c.hash)return av('Senha atual incorreta.');
+  c.hash=await embaralha(nova,c.sal);localStorage.setItem('contas',JSON.stringify(contas))}catch(x){return av('Não consegui salvar.')}
+ $('satual').value=$('snova').value='';av('Senha alterada.')};
+$('arq').onchange=()=>{const f=$('arq').files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),l=Math.min(im.width,im.height);c.width=c.height=256;c.getContext('2d').drawImage(im,(im.width-l)/2,(im.height-l)/2,l,l,0,0,256,256);p.foto=c.toDataURL('image/jpeg',.8);guarda();perfil()};im.src=r.result};r.readAsDataURL(f)};
+pinta();perfil();
+let tg=0;const gaveta=v=>{const m=$('mn');clearTimeout(tg);if(v){m.classList.remove('sai');m.hidden=false}else{m.classList.add('sai');tg=setTimeout(()=>{m.hidden=true;m.classList.remove('sai')},300)}};
+$('menu').onclick=()=>gaveta(true);
+$('mn').onclick=ev=>{if(ev.target===$('mn'))gaveta(false)};
+$('bpre').onclick=()=>{gaveta(false);aba('prov')};
+$('bpro').onclick=()=>{gaveta(false);aba('pro')};
+let entrando=false,contas={};
+try{contas=JSON.parse(localStorage.getItem('contas'))||{}}catch(x){}
+const sessao=v=>{try{if(v===undefined)return localStorage.getItem('sessao');v?localStorage.setItem('sessao',v):localStorage.removeItem('sessao')}catch(x){}return null};
+const hex=b=>[...new Uint8Array(b)].map(n=>n.toString(16).padStart(2,'0')).join('');
+async function embaralha(senha,sal){const t=new TextEncoder(),k=await crypto.subtle.importKey('raw',t.encode(senha),'PBKDF2',false,['deriveBits']);return hex(await crypto.subtle.deriveBits({name:'PBKDF2',salt:t.encode(sal),iterations:100000,hash:'SHA-256'},k,256))}
+const NOME=/^[\p{L}\p{N}._@]+$/u;
+function pinta_campo(id,c){$(id).classList.remove('ok','ruim');if(c)$(id).classList.add(c)}
+$('unome').oninput=()=>{$('perro').textContent='';pinta_campo('usenha');const n=$('unome').value.trim();
+ if(entrando||n.length<3&&NOME.test(n||'a'))return pinta_campo('unome');
+ const usado=Object.hasOwn(contas,n.toLowerCase()),valido=NOME.test(n);pinta_campo('unome',usado||!valido?'ruim':'ok');
+ if(usado)$('perro').textContent='Esse nome já foi usado.';else if(!valido)$('perro').textContent='Só letras, números, ponto, _ e @.'};
+$('usenha').oninput=()=>{$('perro').textContent='';pinta_campo('usenha')};
+function modo(v){entrando=v;$('ptit').textContent=$('pok').textContent=v?'Entrar':'Criar conta';$('ptroca').textContent=v?'Criar uma conta nova':'Entrar com uma conta';$('usenha').autocomplete=v?'current-password':'new-password';$('perro').textContent='';$('usenha').value='';pinta_campo('unome');pinta_campo('usenha')}
+$('ptroca').onclick=()=>modo(!entrando);
+$('pok').onclick=async()=>{
+ const n=$('unome').value.trim(),k=n.toLowerCase(),q=$('usenha').value,erro=t=>$('perro').textContent=t;
+ if(!entrando){if(n.length<3||!NOME.test(n)){pinta_campo('unome','ruim');return erro('Use 3 ou mais: letras, números, ponto, _ ou @.')}
+  if(q.length<8){pinta_campo('usenha','ruim');return erro('A senha precisa de 8 caracteres ou mais.')}}
+ try{
+  if(entrando){const c=Object.hasOwn(contas,k)&&contas[k];if(!c||await embaralha(q,c.sal)!==c.hash){pinta_campo('unome','ruim');pinta_campo('usenha','ruim');return erro('Nome ou senha incorretos.')}}
+  else{if(Object.hasOwn(contas,k))return erro('Esse nome já foi usado. Escolha outro.');
+   const sal=hex(crypto.getRandomValues(new Uint8Array(16)));contas[k]={nome:n,sal,hash:await embaralha(q,sal)};localStorage.setItem('contas',JSON.stringify(contas))}
+ }catch(x){return erro('Não consegui salvar a conta neste aparelho.')}
+ sessao(k);p.nome=contas[k].nome;guarda();perfil();$('usenha').value='';entra(p.nome,!entrando)};
+function entra(nome,novo){const f=document.createElement('div');f.id='festa';f.setAttribute('role','status');
+ f.innerHTML='<svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="23"/><path d="M15 27l8 8 15-17"/></svg><strong></strong>';
+ f.querySelector('strong').textContent=(novo?'Conta criada, ':'Bem-vindo de volta, ')+nome+'!';
+ document.body.append(f);setTimeout(()=>{$('porta').hidden=true},300);setTimeout(()=>f.classList.add('some'),1500);setTimeout(()=>f.remove(),2000)}
+$('usenha').onkeydown=ev=>{if(ev.key==='Enter')$('pok').click()};
+$('sair').onclick=()=>{sessao('');modo(true);$('porta').hidden=false;aba('ger')};
+if(Object.keys(contas).length)modo(true);
+if(Object.hasOwn(contas,sessao()||''))$('porta').hidden=true;
+</script>
+</body>
+</html>
